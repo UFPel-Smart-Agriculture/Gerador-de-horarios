@@ -5,6 +5,7 @@ Marcadores: [fazer] [futuro] [resolvido] [rejeitado]
 Atualizado em 17/11/2026 (versão 1). Os números são fixos (servem de referência).
 
 === DIRETRIZES PERMANENTES
+- Sempre que gerar (PDF, .docx): primeiro os horários (grades), depois o resto das informações.
 - Mesma identidade visual dos outros apps (cores, topo, menu lateral verde-petróleo, rodapé).
 - Logos: UFPel, Centro de Engenharias, Engenharia Agrícola e Laboratório de Instrumentação Agrícola (na página e no PDF).
   NÃO usar os logos da EMBRAPII / Inova Agro neste app.
@@ -184,6 +185,10 @@ Atualizado em 17/11/2026 (versão 1). Os números são fixos (servem de referên
    Física Básica I × Álgebra Linear (2º, quarta 8h) e Eletrotécnica × Sensoriamento Remoto (4º, quinta à noite).
    Na prévia, Agricultura Digital, Projeto de Edificações e Estatística Básica estão em vermelho mas têm horário (ficam
    com o horário, com observação). Também gera o JSON para importar (grade-EngAgricola-2027-1-previa-V1.3.json).
+64 [resolvido 03/12/2026] Diretriz: sempre que gerar, os horários vêm antes e depois o resto. PDF: grades por curso e
+   semestre (e optativas), por professor, por sala e a relação com códigos; depois o resumo (antiga capa), prévia,
+   pedidos, demanda de salas, disciplinas, conflitos e calendário. Documento do CEng (.docx): grade e lista de cada
+   semestre primeiro; depois colegiado com o calendário, pedidos e salas.
 59 [fazer] Conferir no Actions que a coleta completa (cerca de 540 disciplinas) termina sem bloqueios; se o portal
    continuar bloqueando, aumentar PAUSA_MS no workflow.
 

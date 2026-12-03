@@ -102,6 +102,75 @@ const GeradorPDF = (() => {
         const primeiroNome = (id) => { const n = nomeP(id).split(' '); return n.length > 1 ? `${n[0]} ${n[n.length - 1]}` : n[0]; };
         const turmas = (discs) => discs.flatMap((q) => q.ofertas.map((o) => `${N.sigla(N.nomeDe(D.cursos, o.curso))} ${o.semestre}º`)).join(', ');
 
+        // Ordem: primeiro os horários (grades por curso/semestre, por professor, por sala e a relação com códigos), depois o resto.
+        // ---------------- cursos e semestres
+        if (op.curso !== false) D.cursos.forEach((cu) => {
+            for (let s = 1; s <= cu.semestres; s++) {
+                const discs = D.disciplinas.filter((q) => q.ofertas.some((o) => o.curso === cu.id && Number(o.semestre) === s));
+                if (!discs.length && !op.vazios) continue;
+                const sit = N.situacao(s, cfg.metade);
+                novaPagina();
+                cabecalho(`${cu.nome} — ${s}º semestre (${sit})`, `${cfg.titulo} — ${periodo}`);
+                const janela = cu[sit] || [];
+                grade((a) => discs.some((q) => q.id === a.disc), (a, q) => `${nomesCurtos(q)} · ${N.nomeDe(D.salas, a.sala)}`, (k) => janela.length > 0 && !janela.includes(k), sit);
+                legenda('Disciplinas: ' + discs.map((q) => { const o = q.ofertas.find((x) => x.curso === cu.id && Number(x.semestre) === s);
+                    return `${q.codigo ? q.codigo + ' ' : ''}${q.nome} (${N.nomesProfessores(D, q) || 'sem professor'}; ${N.CARATER[o.carater].toLowerCase()}; ${q.aulas} aulas)`; }).join(' · ') + '.  Células cinza: fora do funcionamento do curso; vermelho/(!): conflito.');
+            }
+            const opts = D.disciplinas.filter((q) => !q.naoOfertada && Number(q.aulas) > 0 && q.ofertas.some((o) => o.curso === cu.id && Number(o.semestre) === 0 && o.carater === 'optativa'));
+            if (opts.length) {
+                novaPagina();
+                cabecalho(`${cu.nome} — Optativas`, `${cfg.titulo} — ${periodo}`);
+                grade((a) => opts.some((q) => q.id === a.disc), (a, q) => `${nomesCurtos(q)} · ${N.nomeDe(D.salas, a.sala)}`, () => false, null);
+                legenda('Optativas: ' + opts.map((q) => `${q.codigo ? q.codigo + ' ' : ''}${q.nome}${q.turma ? ' – ' + q.turma : ''} (${N.nomesProfessores(D, q) || 'sem professor'})`).join(' · ') + '.');
+            }
+        });
+
+        // ---------------- professores
+        if (op.professor !== false) D.professores.forEach((p) => {
+            const discs = D.disciplinas.filter((q) => N.professoresDe(q).includes(p.id));
+            if (!alocs.some((a) => discs.some((q) => q.id === a.disc)) && !op.vazios) return;
+            novaPagina();
+            cabecalho(`Professor(a): ${p.nome}`, `${cfg.titulo} — ${periodo}`);
+            grade((a) => discs.some((q) => q.id === a.disc), (a, q, ds) => `${N.nomeDe(D.salas, a.sala)} · ${turmas(ds)}`, (k) => (p.indisp || []).includes(k), null, (k) => (p.pesquisa || []).includes(k));
+            const resp = D.salas.filter((s) => s.responsaveis.includes(p.id)).map((s) => s.nome);
+            legenda(`Disciplinas: ${discs.map((q) => `${q.codigo ? q.codigo + ' ' : ''}${q.nome}`).join(' · ') || '—'}.${resp.length ? ` Responsável por: ${resp.join(', ')}.` : ''}  Células cinza: horários em que não pode dar aula; amarelo: reoferta.`);
+        });
+
+        // ---------------- salas
+        if (op.sala !== false) D.salas.forEach((s) => {
+            if (!alocs.some((a) => a.sala === s.id) && !(s.pesquisa || []).length && !op.vazios) return;
+            novaPagina();
+            cabecalho(`${s.tipo === 'laboratorio' ? 'Laboratório' : 'Sala'}: ${s.nome}`, `${cfg.titulo} — ${periodo}`);
+            grade((a) => a.sala === s.id, (a, q, ds) => `${nomesCurtos(q)} · ${turmas(ds)}`, (k) => (s.indisp || []).includes(k), null, (k) => (s.pesquisa || []).includes(k));
+            legenda(`${s.responsaveis.length ? `Responsáveis: ${s.responsaveis.map(nomeP).join(', ')}. ` : ''}${N.POLITICA[s.politica]}.  Células cinza: horários em que não pode ser usada; amarelo: reoferta.`);
+        });
+
+        // ---------------- relação de disciplinas e professores com códigos de horário (sem grade)
+        if (op.relacao !== false && D.disciplinas.length) {
+            const explica = 'Código do horário = dia + turno + período. Dia: dom 1, seg 2, ter 3, qua 4, qui 5, sex 6, sáb 7. Turno: manhã 1, tarde 2, noite 3. Ex.: 611 = sexta, manhã, 1º período; 621 622 623 624 = sexta à tarde, 4 períodos.';
+            D.cursos.forEach((cu) => {
+                const linhas = N.relacao(D, cu.id).filter((l) => l.aulas > 0 && l.semestre > 0);
+                if (!linhas.length) return;
+                novaPagina();
+                cabecalho(`Relação de disciplinas e professores — ${cu.nome}`, `${cfg.titulo} — ${periodo}`);
+                doc.setFontSize(7.5); doc.setTextColor(...CINZA);
+                doc.text(doc.splitTextToSize(txt(explica), W - 20), 10, 26);
+                doc.setTextColor(0, 0, 0);
+                const body = [];
+                let ultimo = null;
+                linhas.forEach((l) => {
+                    if (l.semestre !== ultimo) { body.push([{ content: txt(`${l.semestre}º semestre (${l.situacao})`), colSpan: 7, styles: { fillColor: VERDE_CLARO, textColor: VERDE, fontStyle: 'bold' } }]); ultimo = l.semestre; }
+                    body.push([l.semestre + 'º', l.codigo, l.nome, N.CARATER[l.carater], (l.professor || '—') + (l.regentes && l.regentes.length ? ` (regentes: ${l.regentes.join(', ')})` : ''), l.salas || '—', (l.horarios || '—') + (l.naGrade < l.aulas ? ` (faltam ${l.aulas - l.naGrade})` : '')].map(txt));
+                });
+                doc.autoTable({
+                    startY: 31, margin: { left: 10, right: 10, bottom: 12 },
+                    head: [['Sem.', 'Código', 'Disciplina', 'Caráter', 'Professor responsável (regentes)', 'Sala', 'Horários (código)']], body,
+                    theme: 'grid', headStyles: { fillColor: VERDE, fontSize: 8 }, styles: { fontSize: 8, cellPadding: 1.2 },
+                    columnStyles: { 0: { cellWidth: 11, halign: 'center' }, 1: { cellWidth: 18 }, 2: { cellWidth: 70 }, 3: { cellWidth: 20 }, 4: { cellWidth: 50 }, 5: { cellWidth: 45 }, 6: { font: 'courier', fontStyle: 'bold' } }
+                });
+            });
+        }
+
         // ---------------- capa
         if (op.capa !== false) {
             novaPagina();
@@ -138,28 +207,6 @@ const GeradorPDF = (() => {
                 theme: 'grid', headStyles: { fillColor: VERDE }, styles: { fontSize: 8.5 }
             });
         }
-
-        // ---------------- cursos e semestres
-        if (op.curso !== false) D.cursos.forEach((cu) => {
-            for (let s = 1; s <= cu.semestres; s++) {
-                const discs = D.disciplinas.filter((q) => q.ofertas.some((o) => o.curso === cu.id && Number(o.semestre) === s));
-                if (!discs.length && !op.vazios) continue;
-                const sit = N.situacao(s, cfg.metade);
-                novaPagina();
-                cabecalho(`${cu.nome} — ${s}º semestre (${sit})`, `${cfg.titulo} — ${periodo}`);
-                const janela = cu[sit] || [];
-                grade((a) => discs.some((q) => q.id === a.disc), (a, q) => `${nomesCurtos(q)} · ${N.nomeDe(D.salas, a.sala)}`, (k) => janela.length > 0 && !janela.includes(k), sit);
-                legenda('Disciplinas: ' + discs.map((q) => { const o = q.ofertas.find((x) => x.curso === cu.id && Number(x.semestre) === s);
-                    return `${q.codigo ? q.codigo + ' ' : ''}${q.nome} (${N.nomesProfessores(D, q) || 'sem professor'}; ${N.CARATER[o.carater].toLowerCase()}; ${q.aulas} aulas)`; }).join(' · ') + '.  Células cinza: fora do funcionamento do curso; vermelho/(!): conflito.');
-            }
-            const opts = D.disciplinas.filter((q) => !q.naoOfertada && Number(q.aulas) > 0 && q.ofertas.some((o) => o.curso === cu.id && Number(o.semestre) === 0 && o.carater === 'optativa'));
-            if (opts.length) {
-                novaPagina();
-                cabecalho(`${cu.nome} — Optativas`, `${cfg.titulo} — ${periodo}`);
-                grade((a) => opts.some((q) => q.id === a.disc), (a, q) => `${nomesCurtos(q)} · ${N.nomeDe(D.salas, a.sala)}`, () => false, null);
-                legenda('Optativas: ' + opts.map((q) => `${q.codigo ? q.codigo + ' ' : ''}${q.nome}${q.turma ? ' – ' + q.turma : ''} (${N.nomesProfessores(D, q) || 'sem professor'})`).join(' · ') + '.');
-            }
-        });
 
         // ---------------- prévia por semestre (como a planilha da coordenação): turma, professor, CR, vagas e situação
         if (op.previa !== false && D.disciplinas.length) D.cursos.forEach((cu) => {
@@ -210,52 +257,6 @@ const GeradorPDF = (() => {
             doc.autoTable({ startY: 29, margin: { left: 10, right: 10, bottom: 12 }, head: [['Disciplina', 'Código', 'Turma', 'Professor', 'Horários (código)', 'Vagas', 'Sala/laboratório', 'Observação']],
                 body: dm.linhas.map((l) => [l.disciplinas.join(' / '), l.codigos.join(' / '), l.turma, l.professores.join(', '), l.horarios.join(' '), String(l.vagas || ''), l.semSala ? 'Não precisa de sala' : (l.sala || 'a definir'), l.observacao].map(txt)),
                 theme: 'grid', headStyles: { fillColor: VERDE, fontSize: 8 }, styles: { fontSize: 7.4, cellPadding: 1.1 }, columnStyles: { 4: { font: 'courier', fontStyle: 'bold' } } });
-        }
-
-        // ---------------- professores
-        if (op.professor !== false) D.professores.forEach((p) => {
-            const discs = D.disciplinas.filter((q) => N.professoresDe(q).includes(p.id));
-            if (!alocs.some((a) => discs.some((q) => q.id === a.disc)) && !op.vazios) return;
-            novaPagina();
-            cabecalho(`Professor(a): ${p.nome}`, `${cfg.titulo} — ${periodo}`);
-            grade((a) => discs.some((q) => q.id === a.disc), (a, q, ds) => `${N.nomeDe(D.salas, a.sala)} · ${turmas(ds)}`, (k) => (p.indisp || []).includes(k), null, (k) => (p.pesquisa || []).includes(k));
-            const resp = D.salas.filter((s) => s.responsaveis.includes(p.id)).map((s) => s.nome);
-            legenda(`Disciplinas: ${discs.map((q) => `${q.codigo ? q.codigo + ' ' : ''}${q.nome}`).join(' · ') || '—'}.${resp.length ? ` Responsável por: ${resp.join(', ')}.` : ''}  Células cinza: horários em que não pode dar aula; amarelo: reoferta.`);
-        });
-
-        // ---------------- salas
-        if (op.sala !== false) D.salas.forEach((s) => {
-            if (!alocs.some((a) => a.sala === s.id) && !(s.pesquisa || []).length && !op.vazios) return;
-            novaPagina();
-            cabecalho(`${s.tipo === 'laboratorio' ? 'Laboratório' : 'Sala'}: ${s.nome}`, `${cfg.titulo} — ${periodo}`);
-            grade((a) => a.sala === s.id, (a, q, ds) => `${nomesCurtos(q)} · ${turmas(ds)}`, (k) => (s.indisp || []).includes(k), null, (k) => (s.pesquisa || []).includes(k));
-            legenda(`${s.responsaveis.length ? `Responsáveis: ${s.responsaveis.map(nomeP).join(', ')}. ` : ''}${N.POLITICA[s.politica]}.  Células cinza: horários em que não pode ser usada; amarelo: reoferta.`);
-        });
-
-        // ---------------- relação de disciplinas e professores com códigos de horário (sem grade)
-        if (op.relacao !== false && D.disciplinas.length) {
-            const explica = 'Código do horário = dia + turno + período. Dia: dom 1, seg 2, ter 3, qua 4, qui 5, sex 6, sáb 7. Turno: manhã 1, tarde 2, noite 3. Ex.: 611 = sexta, manhã, 1º período; 621 622 623 624 = sexta à tarde, 4 períodos.';
-            D.cursos.forEach((cu) => {
-                const linhas = N.relacao(D, cu.id).filter((l) => l.aulas > 0 && l.semestre > 0);
-                if (!linhas.length) return;
-                novaPagina();
-                cabecalho(`Relação de disciplinas e professores — ${cu.nome}`, `${cfg.titulo} — ${periodo}`);
-                doc.setFontSize(7.5); doc.setTextColor(...CINZA);
-                doc.text(doc.splitTextToSize(txt(explica), W - 20), 10, 26);
-                doc.setTextColor(0, 0, 0);
-                const body = [];
-                let ultimo = null;
-                linhas.forEach((l) => {
-                    if (l.semestre !== ultimo) { body.push([{ content: txt(`${l.semestre}º semestre (${l.situacao})`), colSpan: 7, styles: { fillColor: VERDE_CLARO, textColor: VERDE, fontStyle: 'bold' } }]); ultimo = l.semestre; }
-                    body.push([l.semestre + 'º', l.codigo, l.nome, N.CARATER[l.carater], (l.professor || '—') + (l.regentes && l.regentes.length ? ` (regentes: ${l.regentes.join(', ')})` : ''), l.salas || '—', (l.horarios || '—') + (l.naGrade < l.aulas ? ` (faltam ${l.aulas - l.naGrade})` : '')].map(txt));
-                });
-                doc.autoTable({
-                    startY: 31, margin: { left: 10, right: 10, bottom: 12 },
-                    head: [['Sem.', 'Código', 'Disciplina', 'Caráter', 'Professor responsável (regentes)', 'Sala', 'Horários (código)']], body,
-                    theme: 'grid', headStyles: { fillColor: VERDE, fontSize: 8 }, styles: { fontSize: 8, cellPadding: 1.2 },
-                    columnStyles: { 0: { cellWidth: 11, halign: 'center' }, 1: { cellWidth: 18 }, 2: { cellWidth: 70 }, 3: { cellWidth: 20 }, 4: { cellWidth: 50 }, 5: { cellWidth: 45 }, 6: { font: 'courier', fontStyle: 'bold' } }
-                });
-            });
         }
 
         // ---------------- disciplinas

@@ -152,9 +152,9 @@ const DocxDocs = (() => {
 
     /**
      * Horários do curso no padrão do Centro de Engenharias (objeto de Nucleo.horariosCeng): A4 paisagem, Times New Roman;
-     * capa do colegiado com o calendário; por semestre, cabeçalho (UFPel/CEng | curso, semestre, ano, período), grade
+     * primeiro os horários: por semestre, cabeçalho (UFPel/CEng | curso, semestre, ano, período), grade
      * manhã/tarde/noite com "código – sigla" e "Nome – turma" e a lista Disciplina | Turma | Professor | SIAPE | Vagas | Observação.
-     * No fim: pedidos de vagas e demanda de salas.
+     * Depois: colegiado com o calendário, pedidos de vagas e demanda de salas.
      */
     async function horariosCeng(h) {
         const d = lib(), F = 'Times New Roman';
@@ -197,7 +197,18 @@ const DocxDocs = (() => {
         ], [26, 6, 22, 9, 7, 30], { cabecalho: true });
         const quebra = () => new d.Paragraph({ children: [new d.PageBreak()] });
         const corpo = [];
-        // capa
+        // Ordem: primeiro os horários de cada semestre, depois o resto (colegiado e calendário, pedidos, salas).
+        // semestres
+        const ndias = Math.max(1, ...h.paginas.flatMap((p) => p.grade.flatMap((g) => g.linhas.map((l) => l.dias.length))));
+        h.paginas.forEach((p, ip) => {
+            if (ip) corpo.push(quebra());
+            corpo.push(cabecalho(p.semestre), par('', { depois: 40 }));
+            p.grade.forEach((g, i) => { if (i) corpo.push(par('Intervalo', { size: 16, recuo: 200, antes: 80, depois: 80 })); corpo.push(gradeTurno(g, i === 0, ndias)); });
+            corpo.push(par('', { depois: 120 }));
+            corpo.push(p.lista.length ? listaSem(p.lista) : par('Sem disciplinas com horário neste semestre.', { size: 18 }));
+        });
+        // colegiado e calendário (depois dos horários)
+        if (corpo.length) corpo.push(quebra());
         [h.universidade, h.unidade, `Curso de ${h.curso}`, `Colegiado do Curso de ${h.curso}`].forEach((x) => corpo.push(par(x, { centro: true, bold: true, size: 18 })));
         corpo.push(par('', { depois: 160 }));
         corpo.push(par(`Colegiado do Curso de ${h.curso}`, { bold: true, size: 26 }));
@@ -206,14 +217,6 @@ const DocxDocs = (() => {
         corpo.push(par('', { depois: 240 }));
         if (h.calendario) corpo.push(par(`CALENDÁRIO ACADÊMICO: Início ${h.calendario.inicio} - Término: ${h.calendario.fim}`, { bold: true, size: 30, color: 'E00000', recuo: 560 }));
         if (h.versao) corpo.push(par(`Prévia dos horários ${h.ano}.${h.periodo.replace('º', '')} ${h.versao}`, { size: 20, recuo: 560, antes: 120 }));
-        // semestres
-        const ndias = Math.max(1, ...h.paginas.flatMap((p) => p.grade.flatMap((g) => g.linhas.map((l) => l.dias.length))));
-        h.paginas.forEach((p) => {
-            corpo.push(quebra(), cabecalho(p.semestre), par('', { depois: 40 }));
-            p.grade.forEach((g, i) => { if (i) corpo.push(par('Intervalo', { size: 16, recuo: 200, antes: 80, depois: 80 })); corpo.push(gradeTurno(g, i === 0, ndias)); });
-            corpo.push(par('', { depois: 120 }));
-            corpo.push(p.lista.length ? listaSem(p.lista) : par('Sem disciplinas com horário neste semestre.', { size: 18 }));
-        });
         // pedidos de vagas
         const pe = h.pedidos || { enviados: [], recebidos: [] };
         const R = { pendente: 'Pendente', aceito: 'Aceito', 'aceito-vagas': 'Aceito, com redução de vagas', 'aceito-horario': 'Aceito, em outro horário', 'aceito-turma': 'Aceito, com turma extra', negado: 'Negado' };

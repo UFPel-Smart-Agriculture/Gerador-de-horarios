@@ -910,6 +910,12 @@ teste('Demanda de salas e documento do CEng: capa do colegiado, uma página por 
     const X = require('../js/docx-docs.js');
     const buf = await X.horariosCeng(h);
     ok(buf.length > 5000, 'docx gerado');
+    // horários antes, depois o resto: a 1ª grade vem antes do colegiado/calendário
+    const fs = require('fs'), os = require('os'), cp = require('child_process');
+    const arq = path.join(os.tmpdir(), `ceng-${process.pid}.docx`); fs.writeFileSync(arq, buf);
+    let xml = '';
+    try { xml = cp.execFileSync('unzip', ['-p', arq, 'word/document.xml']).toString(); } catch (e) { xml = ''; }
+    if (xml) ok(xml.indexOf('SEMESTRE: ') >= 0 && xml.indexOf('SEMESTRE: ') < xml.indexOf('Colegiado do Curso'), 'grades antes do colegiado');
 });
 
 teste('PDF: gera com o exemplo (capa, grades, disciplinas, conflitos)', () => {
