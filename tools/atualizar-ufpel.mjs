@@ -31,7 +31,7 @@ async function pagina(caminho) {
     if (parou || !temTempo()) return undefined;
     for (let i = 1; i <= TENTATIVAS; i++) {
         try {
-            const r = await fetch(BASE + caminho, { headers: { 'User-Agent': 'GeradorDeHorarios/1.0 (CEng UFPel; github.com/MarlonSigales/Gerador-de-horarios)', Accept: 'text/html' } });
+            const r = await fetch(BASE + caminho, { headers: { 'User-Agent': 'GeradorDeHorarios/1.0 (CEng UFPel; github.com/UFPel-Smart-Agriculture/gerador-de-horarios)', Accept: 'text/html' } });
             await dorme(PAUSA_MS);
             if (r.status === 404) { bloqueiosSeguidos = 0; return null; }
             if (r.status === 403 || r.status === 429 || r.status === 503) {
