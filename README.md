@@ -3,7 +3,7 @@
 
 Organiza os horários dos professores nas salas de aula e nos laboratórios, **um curso por grade**. Roda no navegador, sem instalar nada.
 
-**Endereço:** https://ufpel-smart-agriculture.github.io/gerador-de-horarios/
+**Endereço:** https://ufpel-smart-agriculture.github.io/Gerador-de-horarios/
 
 ## Como usar
 1. **Configuração:** link do calendário acadêmico vigente, eventos do curso (semana acadêmica etc.), ano e semestre do ano (no 1º semestre do ano as disciplinas dos semestres ímpares do curso são oferta e as dos pares, reoferta; no 2º, o contrário), dias e horários (padrão CEng/UFPel, períodos de 50 min).
