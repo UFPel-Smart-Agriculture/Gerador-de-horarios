@@ -189,6 +189,8 @@ Atualizado em 17/11/2026 (versão 1). Os números são fixos (servem de referên
    semestre (e optativas), por professor, por sala e a relação com códigos; depois o resumo (antiga capa), prévia,
    pedidos, demanda de salas, disciplinas, conflitos e calendário. Documento do CEng (.docx): grade e lista de cada
    semestre primeiro; depois colegiado com o calendário, pedidos e salas.
+65 [resolvido 03/12/2026] Créditos: Marlon Soares Sigales e Ádamo de Sousa Araújo como desenvolvedores (sem "autor"/"coautor")
+   no rodapé da página e no rodapé do PDF (substitui o item 50).
 59 [fazer] Conferir no Actions que a coleta completa (cerca de 540 disciplinas) termina sem bloqueios; se o portal
    continuar bloqueando, aumentar PAUSA_MS no workflow.
 
