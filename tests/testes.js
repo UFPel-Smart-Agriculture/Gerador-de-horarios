@@ -929,6 +929,18 @@ teste('PDF: gera com o exemplo (capa, grades, disciplinas, conflitos)', () => {
     igual(PDF.txt('⚠ Lab 🔒'), '(!) Lab');
 });
 
+teste('Exemplo real (prévia 2027.1 V.1.3 da Eng. Agrícola): 76 disciplinas, 198 aulas fixadas, só os conflitos da própria prévia', () => {
+    const d = require('../js/exemplo-real.js').criar(N);
+    igual([d.cursos.length, d.disciplinas.length, d.grade.alocacoes.length, d.professores.length], [1, 76, 198, 32]);
+    ok(d.grade.alocacoes.every((a) => a.travada), 'todas as aulas da prévia ficam fixadas');
+    const c = N.conflitos(d).lista;
+    igual(c.filter((x) => x.tipo === 'turma').length, 5, 'Física I × Álgebra Linear (2º) e Eletrotécnica × Sensoriamento (4º)');
+    igual(c.filter((x) => !['turma', 'faltam', 'sala-definir'].includes(x.tipo)).map((x) => x.msg), []);
+    const alg = d.disciplinas.filter((q) => q.codigo === '22000294').map((q) => q.turma).sort();
+    igual(alg, ['Mx', 'My']);
+    ok(d.professores.some((p) => p.nome === 'Marlon Soares Sigales') && d.professores.some((p) => p.nome === 'Ádamo de Sousa Araújo'));
+});
+
 (async () => {
     let falhas = 0;
     for (const t of TESTES) {

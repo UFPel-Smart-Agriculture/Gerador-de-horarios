@@ -19,7 +19,7 @@ Organiza os horários dos professores nas salas de aula e nos laboratórios, **u
 
 ## Arquivos
 - `js/nucleo.js` — regras, conflitos, gerador, outros cursos, matriz (sem tela; testado no Node).
-- `js/app.js` — interface. `js/pdf.js` — PDF. `js/nuvem.js` — MEGA. `js/exemplo.js` — exemplo.
+- `js/app.js` — interface. `js/pdf.js` — PDF. `js/nuvem.js` — MEGA. `js/exemplo-real.js` — exemplo do app (prévia 2027.1 V.1.3 da Engenharia Agrícola, professores reais). `js/exemplo.js` — exemplo fictício, só para os testes.
 - `js/planos.js` — rendimento, verificação interna, plano de ensino, RAAD, dados individuais e da unidade (sem tela). `js/docx-docs.js` — DOCX.
 - `js/ufpel-leitor.js` — leitor das páginas públicas do portal institucional (cursos e disciplinas; só contagens de alunos).
 - `tools/atualizar-ufpel.mjs` + `.github/workflows/atualizar-ufpel.yml` — robô diário que grava `data/ufpel/` (turmas, professores, ementas, alunos, egressos).

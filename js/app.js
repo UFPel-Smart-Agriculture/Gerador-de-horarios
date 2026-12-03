@@ -7,7 +7,7 @@
 
 'use strict';
 
-/* global Nucleo, Exemplo, GeradorPDF, Nuvem, CATALOGO_UFPEL, Planos, DocxDocs */
+/* global Nucleo, ExemploReal, GeradorPDF, Nuvem, CATALOGO_UFPEL, Planos, DocxDocs */
 (() => {
     const N = Nucleo;
     const CHAVE_LOCAL = 'gerador-horarios-v1';
@@ -33,7 +33,7 @@
                 return d;
             }
         } catch (e) { /* sem armazenamento */ }
-        return Exemplo.criar(N);
+        return ExemploReal.criar(N);
     }
     function salvarLocal() { try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify(D)); } catch (e) { /* cheio ou bloqueado */ } }
     function mudou() { salvarLocal(); renderTudo(); }
@@ -1712,7 +1712,7 @@
                     if (confirm('Começar a grade de um curso do zero? Os dados atuais saem deste navegador (salve no MEGA ou exporte antes, se quiser guardar).')) { guardarHistorico(); D = N.dadosVazios(); ui.item = null; mudou(); location.hash = '#cursos'; }
                     break;
                 case 'exemplo':
-                    if (confirm('Carregar o exemplo? Os dados atuais serão substituídos (dá para desfazer na Grade).')) { guardarHistorico(); D = Exemplo.criar(N); ui.item = null; mudou(); aviso('Exemplo carregado. Vá em Grade e clique em Aleatorizar.'); }
+                    if (confirm('Carregar o exemplo? Os dados atuais serão substituídos (dá para desfazer na Grade).')) { guardarHistorico(); D = ExemploReal.criar(N); ui.item = null; mudou(); aviso('Exemplo carregado: Prévia dos Horários 2027.1 V.1.3 da Engenharia Agrícola, com as aulas fixadas como na prévia.', 6000); }
                     break;
                 case 'gerar-pdf': gerarPdf(); break;
                 case 'docx-ceng': if (!D.cursos[0]) { aviso('Escolha o curso primeiro.'); break; }

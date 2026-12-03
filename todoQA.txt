@@ -176,6 +176,14 @@ Atualizado em 17/11/2026 (versão 1). Os números são fixos (servem de referên
    planilha: 16 não reofertadas, 1 sem horário) + pedidos de vagas 2026.2 (página 7) + calendário 2026 da CRA.
    Correções feitas na montagem: Física Básica III com o código da Física Básica I (usado 11090034); Elementos de
    Máquinas com "5001095" (usado 15001095). 0 erros de conflito; salas comuns ficam "a definir".
+63 [resolvido 03/12/2026] Exemplo do app = Prévia dos Horários 2027.1 V.1.3 da Engenharia Agrícola, professores reais
+   (js/exemplo-real.js; o exemplo fictício de js/exemplo.js fica só para os testes). Transcrito do PDF: 76 disciplinas,
+   198 aulas fixadas, 32 professores; Algoritmos em duas turmas (Mx = T1/P1, My = T2/P2); Física Básica III da manhã na
+   grade do 4º sem. (sem linha na tabela) como turma à parte; Metrologia e Ensaios (optativa) sem código na prévia;
+   laboratórios só onde a prévia indica (216, 314, 400, 401, Automação 110.2). Conflitos que vêm da própria prévia:
+   Física Básica I × Álgebra Linear (2º, quarta 8h) e Eletrotécnica × Sensoriamento Remoto (4º, quinta à noite).
+   Na prévia, Agricultura Digital, Projeto de Edificações e Estatística Básica estão em vermelho mas têm horário (ficam
+   com o horário, com observação). Também gera o JSON para importar (grade-EngAgricola-2027-1-previa-V1.3.json).
 59 [fazer] Conferir no Actions que a coleta completa (cerca de 540 disciplinas) termina sem bloqueios; se o portal
    continuar bloqueando, aumentar PAUSA_MS no workflow.
 
