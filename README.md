@@ -1,4 +1,4 @@
-<!-- © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE). -->
+<!-- © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE). -->
 # Gerador de Horários
 
 Organiza os horários dos professores nas salas de aula e nos laboratórios, **um curso por grade**. Roda no navegador, sem instalar nada.
@@ -26,6 +26,6 @@ Organiza os horários dos professores nas salas de aula e nos laboratórios, **u
 - `js/matrizes.js` — catálogo UFPel (gerado de `tools/matrizes-ceng.txt` por `tools/gerar_matrizes_js.py`).
 - `tests/testes.js` — `node tests/testes.js`. `todoQA.txt` — diretrizes, feito, falta e QA.
 
-© 2026 Marlon Sigales. Todos os direitos reservados (ver LICENSE).
+© 2026 Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados (ver LICENSE).
 
 - `js/docx-docs.js` — planos de ensino, RAAD e o documento de horários no padrão do CEng (.docx).

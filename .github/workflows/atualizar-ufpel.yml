@@ -1,4 +1,4 @@
-# © 2026 Gerador de Horários — Marlon Sigales. Atualiza os dados do portal institucional da UFPel todo dia.
+# © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Atualiza os dados do portal institucional da UFPel todo dia.
 name: Atualizar dados da UFPel
 on:
   schedule:

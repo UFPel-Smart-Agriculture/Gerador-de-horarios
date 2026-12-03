@@ -1,5 +1,5 @@
 /**
- * © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+ * © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
  *
  * NUVEM (MEGA) — mesma ideia dos outros apps: a conta MEGA é do grupo (ex.: da coordenação ou da direção da unidade);
  * só quem tem o e-mail e a senha entra; nada fica público (nunca se cria link). O MEGA criptografa tudo no navegador.

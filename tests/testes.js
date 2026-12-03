@@ -1,5 +1,5 @@
 /**
- * © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+ * © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
  *
  * Testes automáticos das regras, dos conflitos, do gerador e do PDF. Rodar: node tests/testes.js
  */

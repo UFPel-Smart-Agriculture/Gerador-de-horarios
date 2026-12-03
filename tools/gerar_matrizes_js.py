@@ -1,4 +1,4 @@
-# © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+# © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
 # Gera js/matrizes.js (semestres = último semestre da matriz; horas = carga horária real do site) a partir de tools/matrizes-ceng.txt. Rodar: python3 tools/gerar_matrizes_js.py
 import json, os
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,7 +21,7 @@ for c in cursos:  # nº de semestres = último semestre da matriz; sem matriz = 
 cat = {'fonte': 'https://institucional.ufpel.edu.br/unidades/id/444', 'extraidoEm': '2026-11-17',
        'unidades': [{'id': 444, 'nome': 'Centro de Engenharias', 'sigla': 'CEng', 'cursos': cursos}]}
 with open(os.path.join(raiz, 'js', 'matrizes.js'), 'w', encoding='utf-8') as f:
-    f.write('/* © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE). */\n')
+    f.write('/* © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE). */\n')
     f.write('/* Cursos de graduação da UFPel por unidade e matrizes curriculares das engenharias. Gerado por tools/gerar_matrizes_js.py — não editar à mão. */\n')
     f.write('const CATALOGO_UFPEL = ' + json.dumps(cat, ensure_ascii=False) + ';\n')
     f.write("if (typeof module !== 'undefined') module.exports = CATALOGO_UFPEL;\n")

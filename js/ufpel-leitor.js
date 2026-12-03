@@ -1,4 +1,4 @@
-/* © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE). */
+/* © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE). */
 /* Leitor das páginas públicas do portal institucional da UFPel (cursos e disciplinas). Só usa a API do DOM, então
    roda no robô de atualização (Node + linkedom) e no navegador. Nomes de alunos NUNCA são guardados: só contagens. */
 const UfpelLeitor = (() => {

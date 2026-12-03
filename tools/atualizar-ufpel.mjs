@@ -1,4 +1,4 @@
-// © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+// © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
 // Robô de atualização: lê as páginas públicas do portal institucional da UFPel (cursos do catálogo e as disciplinas das
 // matrizes) e grava data/ufpel/*.json, que o app lê. Roda todo dia pelo GitHub Actions (.github/workflows/atualizar-ufpel.yml).
 // Nomes de alunos nunca são gravados: só contagens. Uso: npm i linkedom && node tools/atualizar-ufpel.mjs

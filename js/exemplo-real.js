@@ -1,5 +1,5 @@
 /**
- * © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+ * © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
  *
  * Exemplo real do app: Prévia dos Horários 2027.1 V.1.3 da Engenharia Agrícola (CEng/UFPel), professores reais.
  * Transcrito do PDF da prévia: as aulas com horário entram fixadas (🔒); salas só onde a prévia indica laboratório

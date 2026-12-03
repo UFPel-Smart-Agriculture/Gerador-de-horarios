@@ -1,5 +1,5 @@
 /**
- * © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+ * © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
  *
  * PDF da grade (A4 deitado) com jsPDF + AutoTable (cópias locais em js/vendor, licença MIT).
  * Uma página por grade: cada curso e semestre, cada professor, cada sala; capa, relação com códigos de horário

@@ -1,4 +1,4 @@
-# © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+# © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
 # Gera js/logos.js (logos em PNG base64 para o PDF, que não pode ler arquivos locais). Rodar: python3 tools/gerar_logos_js.py
 import base64, io, json, os
 from PIL import Image
@@ -11,7 +11,7 @@ for nome in ['ufpel', 'ceng', 'ea', 'lia']:
     buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True)
     saida[nome] = {'w': im.width, 'h': im.height, 'src': 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()}
 with open(os.path.join(raiz, 'js', 'logos.js'), 'w', encoding='utf-8') as f:
-    f.write('/* © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE). */\n')
+    f.write('/* © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE). */\n')
     f.write('/* Logos para o PDF (PNG em base64). Gerado por tools/gerar_logos_js.py — não editar à mão. */\n')
     f.write('const LOGOS_PDF = ' + json.dumps(saida) + ';\n')
 print({k: (v['w'], v['h'], len(v['src'])) for k, v in saida.items()})

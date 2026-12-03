@@ -1,5 +1,5 @@
 /**
- * © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+ * © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
  *
  * Documentos .docx (biblioteca docx 8.5, cópia local em js/vendor/docx.umd.js, licença MIT):
  *  - Plano de ensino no modelo do dia a dia (PRG/UFPel): identificação, docência, ementa, objetivos, metodologia, programa,

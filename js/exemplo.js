@@ -1,5 +1,5 @@
 /**
- * © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+ * © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
  *
  * Exemplo pronto: a grade da Engenharia Agrícola (10 semestres), salas comuns e três laboratórios com responsáveis.
  * As grades de Controle e Automação e de Civil entram como "outros cursos" (já montadas): seus professores e

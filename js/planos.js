@@ -1,5 +1,5 @@
 /**
- * © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+ * © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
  *
  * ÁREA DO PROFESSOR E DOCUMENTOS: rendimento individual, estatísticas (médias e desvios), plano de ensino (conteúdo
  * reaproveitável + cronograma gerado do calendário, cuidando dos feriados) e exportação da unidade.

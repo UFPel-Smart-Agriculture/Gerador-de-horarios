@@ -1,4 +1,4 @@
-# © 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+# © 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
 # Matrizes curriculares dos cursos do Centro de Engenharias (UFPel, unidade 444), extraídas em 17/11/2026 de
 # https://institucional.ufpel.edu.br/unidades/id/444 e das páginas de cada curso (seção Matriz curricular).
 # Formato: SEM|CODIGO|NOME|CREDITOS|HORAS|CARATER   (OPT = optativa; linhas COMP/66 = atividades, sem aula)

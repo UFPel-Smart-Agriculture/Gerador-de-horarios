@@ -1,10 +1,11 @@
-© 2026 Gerador de Horários — Marlon Sigales. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+© 2026 Gerador de Horários — Marlon Soares Sigales e Ádamo de Sousa Araújo. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização dos autores (ver LICENSE).
 
 TODO / QA — Gerador de Horários
 Marcadores: [fazer] [futuro] [resolvido] [rejeitado]
 Atualizado em 17/11/2026 (versão 1). Os números são fixos (servem de referência).
 
 === DIRETRIZES PERMANENTES
+- Repositório da organização: direitos autorais e créditos sempre com Marlon Soares Sigales e Ádamo de Sousa Araújo (desenvolvedores).
 - Sempre que gerar (PDF, .docx): primeiro os horários (grades), depois o resto das informações.
 - Mesma identidade visual dos outros apps (cores, topo, menu lateral verde-petróleo, rodapé).
 - Logos: UFPel, Centro de Engenharias, Engenharia Agrícola e Laboratório de Instrumentação Agrícola (na página e no PDF).
@@ -198,6 +199,8 @@ Atualizado em 17/11/2026 (versão 1). Os números são fixos (servem de referên
 20 [resolvido 16/11/2026] Tarde com intervalo 16:00–16:20: 13:30–14:20, 14:20–15:10, 15:10–16:00, 16:20–17:10, 17:10–18:00
    e, a pedido do usuário, 6º período 18:00–18:50 (código x26). Turno da tarde vai até 18:30 (início); um bloco nunca
    passa de um turno para outro (18:50 → 19:00 quebra o bloco).
+66 [resolvido 03/12/2026] Direitos autorais e créditos com os dois nomes, como em todas as páginas da organização: Marlon Soares Sigales e Ádamo de Sousa Araújo
+   (cabeçalho de todos os arquivos, rodapé, LICENSE e README; "autorização dos autores").
 42 [fazer] Conferir o DOCX do plano no Word (gerado e conferido no LibreOffice) e o RAAD com o Cobalto.
 43 [futuro] Ementa e pré-requisitos das disciplinas não estão no catálogo (só nas páginas de cada disciplina na UFPel).
 36 [futuro] Trocar a senha do administrador (hoje fixa admin/admin, como pedido).
