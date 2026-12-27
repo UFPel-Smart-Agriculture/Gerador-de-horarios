@@ -1591,10 +1591,31 @@
         $('#pdf-info').textContent = !D.grade.alocacoes.length ? 'A grade está vazia: gere ou monte a grade antes.' : (c.erros ? `Atenção: a grade tem ${c.erros} conflito(s); eles saem marcados no PDF.` : 'Grade sem conflitos.');
     }
 
+    // ================================================================ bibliotecas de PDF e Word: entram no primeiro uso ou, sem pressa, depois de a tela abrir
+    const COM_DOC = new Set(['gerar-pdf', 'verificacao-pdf', 'pdf-relatorios', 'plano-docx', 'raad-docx', 'docx-ceng']);
+    let libsDoc = null, docPronto = false;
+    function carregarLibsDoc() {
+        if (!libsDoc) {
+            libsDoc = (async () => {
+                for (const src of ['js/logos.js', 'js/vendor/jspdf.umd.min.js', 'js/vendor/jspdf.plugin.autotable.min.js', 'js/vendor/docx.umd.js']) {
+                    await new Promise((ok, falha) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => { sc.remove(); falha(new Error(src)); }; document.head.appendChild(sc); });
+                }
+                docPronto = true;
+            })();
+            libsDoc.catch(() => { libsDoc = null; });
+        }
+        return libsDoc;
+    }
+
     // ================================================================ eventos
     document.addEventListener('click', (e) => {
         const alvo = e.target.closest('[data-acao]');
         const acao = alvo && alvo.dataset.acao;
+        if (acao && !docPronto && COM_DOC.has(acao)) {
+            aviso('Preparando o documento…');
+            carregarLibsDoc().then(() => alvo.click(), () => aviso('Não consegui carregar o gerador de documentos. Verifique a internet e tente de novo.'));
+            return;
+        }
         if (acao) {
             const tipo = alvo.dataset.tipo, id = alvo.dataset.id;
             switch (acao) {
@@ -1817,5 +1838,9 @@
 
     irPara(location.hash.slice(1) || 'inicio');
     // dados do portal: carrega em segundo plano e atualiza ementas e alunos sem avisar
-    carregarUfpel().then(() => { const s = $('#status-ufpel'); if (s) s.innerHTML = htmlStatusUfpel(); if (UF.estado === 'ok' && D.disciplinas.some((q) => q.codigo)) atualizarComUfpel(true); if (ui.pagina === 'indicadores') renderIndicadores(); });
+    const depoisDeAbrir = () => {
+        carregarUfpel().then(() => { const s = $('#status-ufpel'); if (s) s.innerHTML = htmlStatusUfpel(); if (UF.estado === 'ok' && D.disciplinas.some((q) => q.codigo)) atualizarComUfpel(true); if (ui.pagina === 'indicadores') renderIndicadores(); });
+        if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => carregarLibsDoc().catch(() => {}), 3000);
+    };
+    if (document.readyState === 'complete') depoisDeAbrir(); else window.addEventListener('load', () => setTimeout(depoisDeAbrir, 300));
 })();

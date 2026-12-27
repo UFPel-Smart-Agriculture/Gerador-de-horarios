@@ -235,3 +235,6 @@ Atualizado em 17/11/2026 (versão 1). Os números são fixos (servem de referên
 
 [resolvido — 27/12/2026] Curadoria de dez/2026: ícones SVG (Lucide) no lugar dos emojis em toda a tela, trocados na hora por js/icones.js; campos editáveis não são tocados; link de volta à Central de Aplicativos (da organização) no menu lateral; aviso no acesso do administrador de que o login não protege os dados.
    QA: 70 testes ok; 12 telas sem erro.
+
+[resolvido — 27/12/2026] Fluidez da abertura (dez/2026): bibliotecas de PDF e Word saíram da abertura; entram no primeiro uso ou alguns segundos depois de a tela abrir (com economia de dados ligada, só no uso).
+   QA: Download da abertura (gzip) de 1,28 MB para 0,92 MB, e os dados do portal da UFPel são pedidos só depois da tela. PDF de 66 páginas igual ao anterior; .docx gerado; 70 testes ok.
