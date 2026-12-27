@@ -232,3 +232,6 @@ Atualizado em 17/11/2026 (versão 1). Os números são fixos (servem de referên
 - Gerador: exemplo (3 cursos, 7 professores, 7 salas, 19 disciplinas, 66 aulas) sem aula sem lugar e sem conflito em 20 sementes.
 - Playwright em 360, 768, 1024 e 1920 px: sem estouro horizontal e sem erro de JavaScript em todas as páginas;
   aleatorizar, editar (tirar e recolocar aula), criar sala pelo formulário e baixar o PDF (41 páginas) funcionaram.
+
+[resolvido — 27/12/2026] Curadoria de dez/2026: ícones SVG (Lucide) no lugar dos emojis em toda a tela, trocados na hora por js/icones.js; campos editáveis não são tocados; link de volta à Central de Aplicativos (da organização) no menu lateral; aviso no acesso do administrador de que o login não protege os dados.
+   QA: 70 testes ok; 12 telas sem erro.

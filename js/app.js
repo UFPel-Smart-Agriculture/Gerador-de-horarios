@@ -827,6 +827,7 @@
                 <h2>🔒 Acesso do administrador</h2><p class="muted">Relatórios internos: carga horária dos professores, uso das salas e laboratórios e horários de pesquisa.</p>
                 <div class="campos"><label class="campo"><span>Usuário</span><input type="text" name="usuario" autocomplete="username"></label>
                 <label class="campo"><span>Senha</span><input type="password" name="senha" autocomplete="current-password"></label></div>
+                <p class="muted">Este login só organiza as telas: como o app roda inteiro no navegador, ele não protege os dados. Não use uma senha pessoal e guarde o arquivo JSON do curso em lugar restrito.</p>
                 <p class="muted" id="adm-erro" style="color:var(--perigo)"></p>
                 <button type="submit" class="btn btn-primary">Entrar</button></form>`;
             $('#form-admin').addEventListener('submit', (e) => {
