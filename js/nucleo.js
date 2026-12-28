@@ -677,7 +677,7 @@ const Nucleo = (() => {
         const marcas = [];
         let m;
         while ((m = re.exec(t))) marcas.push({ i: m.index, fimI: re.lastIndex, d: +m[1], mes: +m[2], ano: m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : null });
-        const cal = { url: url || '', ano: anoPadrao, obtidoEm: new Date().toISOString().slice(0, 10), origem: 'texto', semestres: {}, eventos: [] };
+        const cal = { url: url || '', ano: anoPadrao, obtidoEm: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), origem: 'texto', semestres: {}, eventos: [] };
         const anos = {};
         marcas.forEach((mk) => { if (mk.ano) anos[mk.ano] = (anos[mk.ano] || 0) + 1; });
         const anoMaisComum = Number(Object.keys(anos).sort((a, b) => anos[b] - anos[a])[0]) || anoPadrao;
